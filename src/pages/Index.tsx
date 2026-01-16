@@ -1,26 +1,26 @@
-import Hero from "@/components/Hero";
-import AboutMe from "@/components/AboutMe";
-import BoostplayIntro from "@/components/BoostplayIntro";
-import Problem from "@/components/Problem";
-import Solution from "@/components/Solution";
-import Differentiator from "@/components/Differentiator";
-import TechnicalRole from "@/components/TechnicalRole";
-import TechStack from "@/components/TechStack";
-import FinalCTA from "@/components/FinalCTA";
+import PersonalHero from "@/components/personal/PersonalHero";
+import PersonalAbout from "@/components/personal/PersonalAbout";
+import Education from "@/components/personal/Education";
+import WorkApproach from "@/components/personal/WorkApproach";
+import Experience from "@/components/personal/Experience";
+import Projects from "@/components/personal/Projects";
+import PersonalTechStack from "@/components/personal/PersonalTechStack";
+import WhyHireMe from "@/components/personal/WhyHireMe";
+import PersonalCTA from "@/components/personal/PersonalCTA";
 import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
     <main className="overflow-hidden">
-      <Hero />
-      <AboutMe />
-      <BoostplayIntro />
-      <Problem />
-      <Solution />
-      <Differentiator />
-      <TechnicalRole />
-      <TechStack />
-      <FinalCTA />
+      <PersonalHero />
+      <PersonalAbout />
+      <Education />
+      <WorkApproach />
+      <Experience />
+      <Projects />
+      <PersonalTechStack />
+      <WhyHireMe />
+      <PersonalCTA />
       <Footer />
     </main>
   );
