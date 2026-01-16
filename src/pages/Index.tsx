@@ -1,13 +1,28 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import Hero from "@/components/Hero";
+import AboutMe from "@/components/AboutMe";
+import BoostplayIntro from "@/components/BoostplayIntro";
+import Problem from "@/components/Problem";
+import Solution from "@/components/Solution";
+import Differentiator from "@/components/Differentiator";
+import TechnicalRole from "@/components/TechnicalRole";
+import TechStack from "@/components/TechStack";
+import FinalCTA from "@/components/FinalCTA";
+import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <main className="overflow-hidden">
+      <Hero />
+      <AboutMe />
+      <BoostplayIntro />
+      <Problem />
+      <Solution />
+      <Differentiator />
+      <TechnicalRole />
+      <TechStack />
+      <FinalCTA />
+      <Footer />
+    </main>
   );
 };
 
