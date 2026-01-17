@@ -12,42 +12,33 @@ const PersonalHero = () => {
   };
 
   return (
-    <section className="min-h-screen bg-gradient-hero flex items-center justify-center px-6 py-20">
-      <div className="max-w-4xl mx-auto text-center">
+    <section className="py-24 md:py-32 bg-gradient-hero flex items-center justify-center px-6">
+      <div className="max-w-3xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6">
-            Desarrollo backend que convierte ideas en{" "}
-            <span className="text-gradient">sistemas reales</span>
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-4">
+            Rodrigo Rincón Parra
           </h1>
+          <p className="text-lg md:text-xl text-muted-foreground mb-8">
+            Desarrollador Backend · <span className="font-semibold text-foreground">Java & Spring Boot</span>
+          </p>
         </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
-        >
-          Soy Rodrigo Rincón Parra, programador backend especializado en{" "}
-          <span className="font-semibold text-foreground">Java y Spring Boot</span>. 
-          Diseño y construyo aplicaciones robustas, escalables y pensadas para negocio.
-        </motion.p>
-
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="flex flex-col sm:flex-row gap-3 justify-center"
         >
-          <Button variant="hero" size="xl" onClick={scrollToProjects}>
-            <FolderOpen className="w-5 h-5" />
+          <Button variant="hero" size="lg" onClick={scrollToProjects}>
+            <FolderOpen className="w-4 h-4" />
             Ver proyectos
           </Button>
-          <Button variant="heroOutline" size="xl" onClick={scrollToContact}>
-            <Mail className="w-5 h-5" />
+          <Button variant="heroOutline" size="lg" onClick={scrollToContact}>
+            <Mail className="w-4 h-4" />
             Contactar
           </Button>
         </motion.div>
