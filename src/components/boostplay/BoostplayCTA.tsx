@@ -14,7 +14,7 @@ const BoostplayCTA = () => {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            ¿Quieres digitalizar tu club?
+            ¿Quieres automatizar tu club?
           </h2>
           <p className="text-lg opacity-90 mb-10 max-w-2xl mx-auto">
             Descubre cómo Boostplay puede transformar la gestión de tus instalaciones deportivas.
