@@ -29,7 +29,7 @@ const Municipalities = () => {
             Ayuntamientos que utilizan Boostplay
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Instituciones públicas que han digitalizado la gestión de sus instalaciones deportivas con nuestra plataforma.
+            Instituciones públicas que han automatizado la gestión de sus instalaciones deportivas con nuestra plataforma.
           </p>
         </motion.div>
 

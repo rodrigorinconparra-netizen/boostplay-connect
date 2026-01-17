@@ -27,7 +27,7 @@ const BoostplayHero = () => {
         >
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6">
             La plataforma que{" "}
-            <span className="text-gradient">digitaliza tu club</span>
+            <span className="text-gradient">automatiza tu club</span>
           </h1>
         </motion.div>
 

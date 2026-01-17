@@ -25,7 +25,7 @@ const Hero = () => {
         >
           Soy Rodrigo Rincón, desarrollador backend y creador de{" "}
           <span className="font-semibold text-foreground">Boostplay</span>, una
-          plataforma que digitaliza la gestión y la experiencia de los clubes de
+          plataforma que automatiza la gestión y la experiencia de los clubes de
           pádel.
         </motion.p>
 
