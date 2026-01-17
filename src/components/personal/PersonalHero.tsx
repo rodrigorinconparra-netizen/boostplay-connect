@@ -19,11 +19,14 @@ const PersonalHero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-4">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-3">
             Rodrigo Rincón Parra
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground mb-8">
-            Desarrollador Backend · <span className="font-semibold text-foreground">Java & Spring Boot</span>
+          <p className="text-muted-foreground max-w-xl mx-auto mb-3">
+            Creo soluciones backend robustas y escalables, pensadas para negocio y fáciles de mantener.
+          </p>
+          <p className="text-lg md:text-xl text-primary font-semibold mb-8">
+            Desarrollador Backend · Java & Spring Boot
           </p>
         </motion.div>
 
