@@ -26,9 +26,9 @@ const BoostplayCTA = () => {
               className="bg-white text-primary hover:bg-white/90 shadow-elevated hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
               asChild
             >
-              <a href="https://boostplay4.es" target="_blank" rel="noopener noreferrer">
+              <a href="https://boostplay.es" target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="w-5 h-5" />
-                Ir a boostplay4.es
+                Ir a boostplay.es
               </a>
             </Button>
             <Button

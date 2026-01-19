@@ -1,14 +1,10 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { FolderOpen, Mail } from "lucide-react";
+import { FolderOpen, MessageCircle } from "lucide-react";
 
 const PersonalHero = () => {
   const scrollToProjects = () => {
     document.getElementById("proyectos")?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const scrollToContact = () => {
-    document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -40,9 +36,11 @@ const PersonalHero = () => {
             <FolderOpen className="w-4 h-4" />
             Ver proyectos
           </Button>
-          <Button variant="heroOutline" size="lg" onClick={scrollToContact}>
-            <Mail className="w-4 h-4" />
-            Contactar
+          <Button variant="heroOutline" size="lg" asChild>
+            <a href="https://wa.link/ehgjq4" target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="w-4 h-4" />
+              Contactar
+            </a>
           </Button>
         </motion.div>
       </div>
