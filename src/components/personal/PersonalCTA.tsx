@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Mail, FolderOpen } from "lucide-react";
+import { MessageCircle, FolderOpen } from "lucide-react";
 
 const PersonalCTA = () => {
   const scrollToProjects = () => {
@@ -28,9 +28,12 @@ const PersonalCTA = () => {
             <Button
               size="xl"
               className="bg-white text-primary hover:bg-white/90 shadow-elevated hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
+              asChild
             >
-              <Mail className="w-5 h-5" />
-              Contactar
+              <a href="https://wa.link/ehgjq4" target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="w-5 h-5" />
+                Contactar
+              </a>
             </Button>
             <Button
               size="xl"

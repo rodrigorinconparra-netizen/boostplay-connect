@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import BoostplayHero from "@/components/boostplay/BoostplayHero";
 import SmartLocks from "@/components/boostplay/SmartLocks";
-import Problem from "@/components/Problem";
+import PhoneMockup from "@/components/boostplay/PhoneMockup";
 import Solution from "@/components/Solution";
 import Differentiator from "@/components/Differentiator";
 import Municipalities from "@/components/boostplay/Municipalities";
@@ -15,7 +15,7 @@ const Boostplay = () => {
       <div className="pt-16">
         <BoostplayHero />
         <SmartLocks />
-        <Problem />
+        <PhoneMockup />
         <Solution />
         <Differentiator />
         <Municipalities />

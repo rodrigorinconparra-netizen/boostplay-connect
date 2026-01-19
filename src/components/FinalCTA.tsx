@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Play, Mail, ArrowRight } from "lucide-react";
+import { Play, MessageCircle } from "lucide-react";
 
 const FinalCTA = () => {
   return (
@@ -32,9 +32,12 @@ const FinalCTA = () => {
               size="xl"
               variant="outline"
               className="border-2 border-white/30 text-white hover:bg-white/10 hover:border-white/50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
+              asChild
             >
-              <Mail className="w-5 h-5" />
-              Contacto
+              <a href="https://wa.link/ehgjq4" target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="w-5 h-5" />
+                Contacto
+              </a>
             </Button>
           </div>
         </motion.div>

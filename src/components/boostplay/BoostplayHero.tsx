@@ -63,9 +63,9 @@ const BoostplayHero = () => {
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
           <Button variant="hero" size="xl" asChild>
-            <a href="https://boostplay4.es" target="_blank" rel="noopener noreferrer">
+            <a href="https://boostplay.es" target="_blank" rel="noopener noreferrer">
               <ExternalLink className="w-5 h-5" />
-              Visitar boostplay4.es
+              Visitar boostplay.es
             </a>
           </Button>
         </motion.div>
