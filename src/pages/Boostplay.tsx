@@ -1,3 +1,4 @@
+import Navbar from "@/components/Navbar";
 import BoostplayHero from "@/components/boostplay/BoostplayHero";
 import SmartLocks from "@/components/boostplay/SmartLocks";
 import Problem from "@/components/Problem";
@@ -10,14 +11,17 @@ import Footer from "@/components/Footer";
 const Boostplay = () => {
   return (
     <main className="overflow-hidden">
-      <BoostplayHero />
-      <SmartLocks />
-      <Problem />
-      <Solution />
-      <Differentiator />
-      <Municipalities />
-      <BoostplayCTA />
-      <Footer />
+      <Navbar />
+      <div className="pt-16">
+        <BoostplayHero />
+        <SmartLocks />
+        <Problem />
+        <Solution />
+        <Differentiator />
+        <Municipalities />
+        <BoostplayCTA />
+        <Footer />
+      </div>
     </main>
   );
 };
