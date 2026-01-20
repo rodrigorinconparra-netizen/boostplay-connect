@@ -10,25 +10,34 @@ const PhoneMockup = () => {
 
   const deviceConfig = {
     phone: {
-      width: "w-[240px] md:w-[280px]",
-      height: "h-[480px] md:h-[560px]",
+      width: "w-[280px] md:w-[320px]",
+      height: "h-[560px] md:h-[640px]",
       borderRadius: "rounded-[2.5rem]",
       innerRadius: "rounded-[2rem]",
       notch: true,
+      iframeWidth: 375,
+      iframeHeight: 812,
+      scale: 0.7,
     },
     tablet: {
-      width: "w-[400px] md:w-[480px]",
-      height: "h-[540px] md:h-[620px]",
+      width: "w-[420px] md:w-[500px]",
+      height: "h-[560px] md:h-[660px]",
       borderRadius: "rounded-[1.5rem]",
       innerRadius: "rounded-[1.2rem]",
       notch: false,
+      iframeWidth: 768,
+      iframeHeight: 1024,
+      scale: 0.52,
     },
     laptop: {
-      width: "w-[500px] md:w-[600px]",
-      height: "h-[320px] md:h-[380px]",
+      width: "w-[560px] md:w-[700px]",
+      height: "h-[350px] md:h-[440px]",
       borderRadius: "rounded-t-lg",
       innerRadius: "rounded-t-md",
       notch: false,
+      iframeWidth: 1280,
+      iframeHeight: 800,
+      scale: 0.5,
     },
   };
 
@@ -111,12 +120,21 @@ const PhoneMockup = () => {
                   <div className={`w-full h-full bg-background ${config.innerRadius} overflow-hidden relative`}>
                     {/* Camera */}
                     <div className="absolute top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-foreground/50 rounded-full z-10" />
-            <iframe 
-              src="https://www.boostplay4.es" 
-              title="Boostplay App"
-                      className="w-full h-full border-0"
-                      loading="lazy"
-                    />
+                    <div 
+                      className="origin-top-left"
+                      style={{
+                        width: config.iframeWidth,
+                        height: config.iframeHeight,
+                        transform: `scale(${config.scale})`,
+                      }}
+                    >
+                      <iframe 
+                        src="https://www.boostplay4.es" 
+                        title="Boostplay App"
+                        className="w-full h-full border-0"
+                        loading="lazy"
+                      />
+                    </div>
                   </div>
                 </div>
                 {/* Laptop Base */}
@@ -135,13 +153,22 @@ const PhoneMockup = () => {
                     <div className="absolute top-2 left-1/2 -translate-x-1/2 w-2 h-2 bg-foreground/50 rounded-full z-10" />
                   )}
                   
-                  <div className={`w-full h-full ${config.notch ? 'pt-8' : 'pt-4'} pb-2`}>
-                    <iframe
-                      src="https://boostplay.es"
-                      title="Boostplay App"
-                      className="w-full h-full border-0"
-                      loading="lazy"
-                    />
+                  <div className={`w-full h-full ${config.notch ? 'pt-8' : 'pt-4'} pb-2 overflow-hidden`}>
+                    <div 
+                      className="origin-top-left"
+                      style={{
+                        width: config.iframeWidth,
+                        height: config.iframeHeight,
+                        transform: `scale(${config.scale})`,
+                      }}
+                    >
+                      <iframe
+                        src="https://www.boostplay4.es"
+                        title="Boostplay App"
+                        className="w-full h-full border-0"
+                        loading="lazy"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
