@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Smartphone, Tablet, Laptop, Apple, Globe } from "lucide-react";
+import { Smartphone, Tablet, Laptop, Apple, Globe, Mail, Lock, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type DeviceType = "phone" | "tablet" | "laptop";
@@ -10,38 +10,50 @@ const PhoneMockup = () => {
 
   const deviceConfig = {
     phone: {
-      width: "w-[280px] md:w-[320px]",
-      height: "h-[560px] md:h-[640px]",
+      width: "w-[280px] md:w-[300px]",
+      height: "h-[560px] md:h-[600px]",
+      containerWidth: 264,
+      containerHeight: 528,
       borderRadius: "rounded-[2.5rem]",
       innerRadius: "rounded-[2rem]",
       notch: true,
       iframeWidth: 375,
       iframeHeight: 812,
-      scale: 0.7,
     },
     tablet: {
-      width: "w-[420px] md:w-[500px]",
-      height: "h-[560px] md:h-[660px]",
+      width: "w-[400px] md:w-[480px]",
+      height: "h-[540px] md:h-[640px]",
+      containerWidth: 448,
+      containerHeight: 600,
       borderRadius: "rounded-[1.5rem]",
       innerRadius: "rounded-[1.2rem]",
       notch: false,
       iframeWidth: 768,
       iframeHeight: 1024,
-      scale: 0.52,
     },
     laptop: {
       width: "w-[560px] md:w-[700px]",
       height: "h-[350px] md:h-[440px]",
+      containerWidth: 668,
+      containerHeight: 408,
       borderRadius: "rounded-t-lg",
       innerRadius: "rounded-t-md",
       notch: false,
       iframeWidth: 1280,
       iframeHeight: 800,
-      scale: 0.5,
     },
   };
 
   const config = deviceConfig[activeDevice];
+  
+  // Calculate scale dynamically based on container size
+  const getScale = () => {
+    const containerW = config.containerWidth - 16; // padding
+    const containerH = config.containerHeight - (config.notch ? 40 : 24); // padding + notch
+    const scaleX = containerW / config.iframeWidth;
+    const scaleY = containerH / config.iframeHeight;
+    return Math.min(scaleX, scaleY);
+  };
 
   return (
     <section className="py-24 px-6 bg-background">
@@ -98,13 +110,47 @@ const PhoneMockup = () => {
           </Button>
         </motion.div>
 
+        {/* Demo Credentials + Device */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex justify-center overflow-x-auto pb-4"
+          className="flex flex-col lg:flex-row items-center justify-center gap-8 pb-4"
         >
+          {/* Demo Credentials Card */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="bg-muted/50 border border-border rounded-2xl p-6 max-w-xs w-full"
+          >
+            <div className="flex items-center gap-2 mb-4">
+              <Info className="w-5 h-5 text-primary" />
+              <h3 className="font-semibold text-foreground">Acceso Demo</h3>
+            </div>
+            <p className="text-sm text-muted-foreground mb-4">
+              Inicia sesión con estas credenciales para explorar todas las funcionalidades:
+            </p>
+            <div className="space-y-3">
+              <div className="flex items-center gap-3 bg-background rounded-lg px-4 py-3 border border-border">
+                <Mail className="w-4 h-4 text-muted-foreground" />
+                <div className="flex-1">
+                  <p className="text-xs text-muted-foreground">Email</p>
+                  <p className="text-sm font-mono text-foreground select-all">demo@boostplay.com</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 bg-background rounded-lg px-4 py-3 border border-border">
+                <Lock className="w-4 h-4 text-muted-foreground" />
+                <div className="flex-1">
+                  <p className="text-xs text-muted-foreground">Contraseña</p>
+                  <p className="text-sm font-mono text-foreground select-all">demoboostplay</p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
           {/* Device Frame */}
           <motion.div
             key={activeDevice}
@@ -125,7 +171,7 @@ const PhoneMockup = () => {
                       style={{
                         width: config.iframeWidth,
                         height: config.iframeHeight,
-                        transform: `scale(${config.scale})`,
+                        transform: `scale(${getScale()})`,
                       }}
                     >
                       <iframe 
@@ -159,7 +205,7 @@ const PhoneMockup = () => {
                       style={{
                         width: config.iframeWidth,
                         height: config.iframeHeight,
-                        transform: `scale(${config.scale})`,
+                        transform: `scale(${getScale()})`,
                       }}
                     >
                       <iframe
