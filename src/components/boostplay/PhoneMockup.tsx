@@ -10,10 +10,10 @@ const PhoneMockup = () => {
 
   const deviceConfig = {
     phone: {
-      width: "w-[280px] md:w-[300px]",
-      height: "h-[560px] md:h-[600px]",
-      containerWidth: 264,
-      containerHeight: 528,
+      width: "w-[280px] md:w-[320px]",
+      height: "h-[560px] md:h-[640px]",
+      screenWidth: 264, // actual screen width inside frame (w - 16px padding)
+      screenHeight: 520, // actual screen height (h - 40px for notch area)
       borderRadius: "rounded-[2.5rem]",
       innerRadius: "rounded-[2rem]",
       notch: true,
@@ -21,10 +21,10 @@ const PhoneMockup = () => {
       iframeHeight: 812,
     },
     tablet: {
-      width: "w-[400px] md:w-[480px]",
-      height: "h-[540px] md:h-[640px]",
-      containerWidth: 448,
-      containerHeight: 600,
+      width: "w-[420px] md:w-[500px]",
+      height: "h-[560px] md:h-[670px]",
+      screenWidth: 468, // actual screen width
+      screenHeight: 630, // actual screen height
       borderRadius: "rounded-[1.5rem]",
       innerRadius: "rounded-[1.2rem]",
       notch: false,
@@ -32,10 +32,10 @@ const PhoneMockup = () => {
       iframeHeight: 1024,
     },
     laptop: {
-      width: "w-[560px] md:w-[700px]",
-      height: "h-[350px] md:h-[440px]",
-      containerWidth: 668,
-      containerHeight: 408,
+      width: "w-[580px] md:w-[720px]",
+      height: "h-[360px] md:h-[450px]",
+      screenWidth: 688, // actual screen width
+      screenHeight: 418, // actual screen height
       borderRadius: "rounded-t-lg",
       innerRadius: "rounded-t-md",
       notch: false,
@@ -46,14 +46,16 @@ const PhoneMockup = () => {
 
   const config = deviceConfig[activeDevice];
   
-  // Calculate scale dynamically based on container size
+  // Calculate scale to fit iframe perfectly within the screen area
   const getScale = () => {
-    const containerW = config.containerWidth - 16; // padding
-    const containerH = config.containerHeight - (config.notch ? 40 : 24); // padding + notch
-    const scaleX = containerW / config.iframeWidth;
-    const scaleY = containerH / config.iframeHeight;
+    const scaleX = config.screenWidth / config.iframeWidth;
+    const scaleY = config.screenHeight / config.iframeHeight;
     return Math.min(scaleX, scaleY);
   };
+  
+  const scale = getScale();
+  const scaledWidth = config.iframeWidth * scale;
+  const scaledHeight = config.iframeHeight * scale;
 
   return (
     <section className="py-24 px-6 bg-background">
@@ -163,21 +165,25 @@ const PhoneMockup = () => {
               /* Laptop Frame */
               <div className="flex flex-col items-center">
                 <div className={`${config.width} ${config.height} bg-foreground ${config.borderRadius} p-2 shadow-elevated`}>
-                  <div className={`w-full h-full bg-background ${config.innerRadius} overflow-hidden relative`}>
+                  <div className={`w-full h-full bg-background ${config.innerRadius} overflow-hidden relative flex items-center justify-center`}>
                     {/* Camera */}
                     <div className="absolute top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-foreground/50 rounded-full z-10" />
                     <div 
-                      className="origin-top-left"
+                      className="overflow-hidden"
                       style={{
-                        width: config.iframeWidth,
-                        height: config.iframeHeight,
-                        transform: `scale(${getScale()})`,
+                        width: scaledWidth,
+                        height: scaledHeight,
                       }}
                     >
                       <iframe 
                         src="https://www.boostplay4.es" 
                         title="Boostplay App"
-                        className="w-full h-full border-0"
+                        className="border-0 origin-top-left"
+                        style={{
+                          width: config.iframeWidth,
+                          height: config.iframeHeight,
+                          transform: `scale(${scale})`,
+                        }}
                         loading="lazy"
                       />
                     </div>
@@ -189,29 +195,37 @@ const PhoneMockup = () => {
             ) : (
               /* Phone/Tablet Frame */
               <div className={`${config.width} ${config.height} bg-foreground ${config.borderRadius} p-2 shadow-elevated`}>
-                <div className={`w-full h-full bg-background ${config.innerRadius} overflow-hidden relative`}>
+                <div className={`w-full h-full bg-background ${config.innerRadius} overflow-hidden relative flex flex-col`}>
                   {/* Dynamic Island / Notch for phone */}
                   {config.notch && (
-                    <div className="absolute top-2 left-1/2 -translate-x-1/2 w-20 h-5 bg-foreground rounded-full z-10" />
+                    <div className="flex-shrink-0 h-6 flex items-center justify-center">
+                      <div className="w-20 h-5 bg-foreground rounded-full" />
+                    </div>
                   )}
                   {/* Camera for tablet */}
                   {activeDevice === "tablet" && (
-                    <div className="absolute top-2 left-1/2 -translate-x-1/2 w-2 h-2 bg-foreground/50 rounded-full z-10" />
+                    <div className="flex-shrink-0 h-4 flex items-center justify-center">
+                      <div className="w-2 h-2 bg-foreground/50 rounded-full" />
+                    </div>
                   )}
                   
-                  <div className={`w-full h-full ${config.notch ? 'pt-8' : 'pt-4'} pb-2 overflow-hidden`}>
+                  <div className="flex-1 flex items-center justify-center overflow-hidden">
                     <div 
-                      className="origin-top-left"
+                      className="overflow-hidden"
                       style={{
-                        width: config.iframeWidth,
-                        height: config.iframeHeight,
-                        transform: `scale(${getScale()})`,
+                        width: scaledWidth,
+                        height: scaledHeight,
                       }}
                     >
                       <iframe
                         src="https://www.boostplay4.es"
                         title="Boostplay App"
-                        className="w-full h-full border-0"
+                        className="border-0 origin-top-left"
+                        style={{
+                          width: config.iframeWidth,
+                          height: config.iframeHeight,
+                          transform: `scale(${scale})`,
+                        }}
                         loading="lazy"
                       />
                     </div>
