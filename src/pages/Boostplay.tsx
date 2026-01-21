@@ -2,10 +2,10 @@ import Navbar from "@/components/Navbar";
 import BoostplayHero from "@/components/boostplay/BoostplayHero";
 import SmartLocks from "@/components/boostplay/SmartLocks";
 import PhoneMockup from "@/components/boostplay/PhoneMockup";
+import BoostplayTechStack from "@/components/boostplay/BoostplayTechStack";
 import Solution from "@/components/Solution";
 import Differentiator from "@/components/Differentiator";
 import Municipalities from "@/components/boostplay/Municipalities";
-import BoostplayCTA from "@/components/boostplay/BoostplayCTA";
 import Footer from "@/components/Footer";
 
 const Boostplay = () => {
@@ -16,10 +16,10 @@ const Boostplay = () => {
         <BoostplayHero />
         <SmartLocks />
         <PhoneMockup />
+        <BoostplayTechStack />
         <Solution />
         <Differentiator />
         <Municipalities />
-        <BoostplayCTA />
         <Footer />
       </div>
     </main>
