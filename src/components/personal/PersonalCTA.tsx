@@ -37,7 +37,7 @@ const PersonalCTA = () => {
             </Button>
             <Button
               size="xl"
-              className="bg-white text-primary border-0 cursor-pointer"
+              className="bg-white text-primary border-0 cursor-pointer hover:bg-white"
               onClick={scrollToProjects}
             >
               <FolderOpen className="w-5 h-5" />
