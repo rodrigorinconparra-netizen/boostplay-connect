@@ -10,35 +10,62 @@ const PhoneMockup = () => {
 
   const deviceConfig = {
     phone: {
-      width: "w-[280px] md:w-[320px]",
-      height: "h-[560px] md:h-[640px]",
+      frameWidth: 280,
+      frameWidthMd: 320,
+      frameHeight: 560,
+      frameHeightMd: 640,
       borderRadius: "rounded-[2.5rem]",
       innerRadius: "rounded-[2rem]",
       notch: true,
+      notchHeight: 24,
       iframeWidth: 375,
       iframeHeight: 812,
     },
     tablet: {
-      width: "w-[420px] md:w-[500px]",
-      height: "h-[560px] md:h-[670px]",
+      frameWidth: 420,
+      frameWidthMd: 500,
+      frameHeight: 560,
+      frameHeightMd: 670,
       borderRadius: "rounded-[1.5rem]",
       innerRadius: "rounded-[1.2rem]",
       notch: false,
+      notchHeight: 16,
       iframeWidth: 768,
       iframeHeight: 1024,
     },
     laptop: {
-      width: "w-[580px] md:w-[720px]",
-      height: "h-[360px] md:h-[450px]",
+      frameWidth: 580,
+      frameWidthMd: 720,
+      frameHeight: 360,
+      frameHeightMd: 450,
       borderRadius: "rounded-t-lg",
       innerRadius: "rounded-t-md",
       notch: false,
+      notchHeight: 8,
       iframeWidth: 1280,
       iframeHeight: 800,
     },
   };
 
   const config = deviceConfig[activeDevice];
+  
+  // Calculate available screen space (frame - padding - notch)
+  const padding = 8; // p-2 = 8px
+  const getScreenDimensions = (isMd: boolean) => {
+    const frameW = isMd ? config.frameWidthMd : config.frameWidth;
+    const frameH = isMd ? config.frameHeightMd : config.frameHeight;
+    const screenW = frameW - (padding * 2);
+    const screenH = frameH - (padding * 2) - config.notchHeight;
+    return { screenW, screenH };
+  };
+
+  // Scale to fit the iframe content into available screen space
+  const getScale = (isMd: boolean) => {
+    const { screenW, screenH } = getScreenDimensions(isMd);
+    const scaleX = screenW / config.iframeWidth;
+    const scaleY = screenH / config.iframeHeight;
+    return Math.min(scaleX, scaleY);
+  };
 
   return (
     <section className="py-24 px-6 bg-background">
@@ -147,24 +174,51 @@ const PhoneMockup = () => {
             {activeDevice === "laptop" ? (
               /* Laptop Frame */
               <div className="flex flex-col items-center">
-                <div className={`${config.width} ${config.height} bg-foreground ${config.borderRadius} p-2 shadow-elevated`}>
+                <div 
+                  className={`bg-foreground ${config.borderRadius} p-2 shadow-elevated`}
+                  style={{ 
+                    width: config.frameWidth, 
+                    height: config.frameHeight 
+                  }}
+                >
                   <div className={`w-full h-full bg-background ${config.innerRadius} overflow-hidden relative`}>
                     {/* Camera */}
                     <div className="absolute top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-foreground/50 rounded-full z-10" />
-                    <iframe 
-                      src="https://www.boostplay4.es" 
-                      title="Boostplay App"
-                      className="absolute inset-0 w-full h-full border-0"
-                      loading="lazy"
-                    />
+                    <div 
+                      className="absolute top-2 left-0 right-0 bottom-0 overflow-hidden"
+                      style={{ 
+                        display: 'flex',
+                        alignItems: 'flex-start',
+                        justifyContent: 'center'
+                      }}
+                    >
+                      <iframe 
+                        src="https://www.boostplay4.es" 
+                        title="Boostplay App"
+                        className="border-0 origin-top-left"
+                        style={{
+                          width: config.iframeWidth,
+                          height: config.iframeHeight,
+                          transform: `scale(${getScale(false)})`,
+                          transformOrigin: 'top left'
+                        }}
+                        loading="lazy"
+                      />
+                    </div>
                   </div>
                 </div>
                 {/* Laptop Base */}
-                <div className="w-[110%] h-4 bg-foreground rounded-b-lg shadow-lg" />
+                <div className="h-4 bg-foreground rounded-b-lg shadow-lg" style={{ width: config.frameWidth * 1.1 }} />
               </div>
             ) : (
               /* Phone/Tablet Frame */
-              <div className={`${config.width} ${config.height} bg-foreground ${config.borderRadius} p-2 shadow-elevated`}>
+              <div 
+                className={`bg-foreground ${config.borderRadius} p-2 shadow-elevated`}
+                style={{ 
+                  width: config.frameWidth, 
+                  height: config.frameHeight 
+                }}
+              >
                 <div className={`w-full h-full bg-background ${config.innerRadius} overflow-hidden relative flex flex-col`}>
                   {/* Dynamic Island / Notch for phone */}
                   {config.notch && (
@@ -183,7 +237,13 @@ const PhoneMockup = () => {
                     <iframe
                       src="https://www.boostplay4.es"
                       title="Boostplay App"
-                      className="absolute inset-0 w-full h-full border-0"
+                      className="border-0 origin-top-left"
+                      style={{
+                        width: config.iframeWidth,
+                        height: config.iframeHeight,
+                        transform: `scale(${getScale(false)})`,
+                        transformOrigin: 'top left'
+                      }}
                       loading="lazy"
                     />
                   </div>
