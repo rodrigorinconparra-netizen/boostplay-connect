@@ -26,9 +26,9 @@ const BoostplayIntro = () => {
             La app que conecta a los clubes con su comunidad
           </p>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Boostplay es una aplicación diseñada para clubes de pádel que
-            quieren mantener a su comunidad activa, organizada y conectada,
-            mientras automatizan la gestión diaria de sus instalaciones.
+            Boostplay es una aplicación que permite automatizar y gestionar cualquier deporte, 
+            incluyendo pádel, gimnasios y otras instalaciones deportivas, manteniendo a tu 
+            comunidad activa, organizada y conectada.
           </p>
         </motion.div>
       </div>

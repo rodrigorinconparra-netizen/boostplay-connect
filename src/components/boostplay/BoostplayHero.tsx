@@ -37,8 +37,8 @@ const BoostplayHero = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-6"
         >
-          Boostplay conecta comunidad, gestión y tecnología para clubes de pádel 
-          y ayuntamientos. Reservas, administración y{" "}
+          Boostplay conecta comunidad, gestión y tecnología para cualquier instalación deportiva: 
+          pádel, gimnasios y más. Reservas, administración y{" "}
           <span className="font-semibold text-foreground">
             control de accesos con cerraduras inteligentes
           </span>.
