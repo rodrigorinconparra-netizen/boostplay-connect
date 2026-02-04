@@ -78,9 +78,9 @@ const Projects = () => {
               </div>
 
               <p className="text-muted-foreground">
-                Una aplicación diseñada para clubes de pádel que automatiza la gestión diaria, 
-                conecta a la comunidad de jugadores y revoluciona el acceso a las instalaciones 
-                mediante cerraduras inteligentes.
+                Una aplicación que permite automatizar y gestionar cualquier deporte: pádel, 
+                gimnasios y otras instalaciones deportivas. Conecta a la comunidad y revoluciona 
+                el acceso mediante cerraduras inteligentes.
               </p>
             </div>
           </div>
